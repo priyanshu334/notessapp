@@ -1,6 +1,16 @@
 import express from 'express';
 import notesRoutes from './routes/notesRoutes.js';
+import dotenv from 'dotenv';
+import cors from 'cors';
+dotenv.config();
+import  connectDB  from './db/db.js';
+
+
+connectDB();
 const app = express();
+
+app.use(cors());
+app.use(express.json());
 
 app.use('/api/notes', notesRoutes);
 
